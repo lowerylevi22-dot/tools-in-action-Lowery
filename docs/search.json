@@ -1,0 +1,342 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Tools-in-Action",
+    "section": "",
+    "text": "1 Introduction\nWelcome to the Tools-in-Action book! This project serves as a hands-on, practical walkthrough of the core tools used throughout the data-science workflow. Each chapter focuses on one essential skill—from Git and Linux basics, to shell scripting, SQL, pandas, HTML scraping, testing, PyTorch, and finally Quarto itself.\nThe goal of this book is not only to show what these tools do, but how they fit together in a reproducible pipeline. By working through each section, you will see how real data moves from raw files → processing → feature engineering → modeling → reporting.\nYou’ll find short explanations, runnable examples, and small synthetic datasets so that every chapter can be executed cleanly on any machine. Whether you’re reviewing concepts from the course or building your own data-science toolkit, this book provides a structured, end-to-end reference that mirrors a real-world workflow.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Tools-in-Action</span>"
+    ]
+  },
+  {
+    "objectID": "03_shell_essentials.html",
+    "href": "03_shell_essentials.html",
+    "title": "4  Shell Essentials",
+    "section": "",
+    "text": "4.1 Filtering, Transforming, and Locating Files\nThis chapter highlights powerful shell commands used to filter datasets, perform inline data transformations, and discover files safely across a directory structure. These tools are fundamental in building efficient, scriptable pipelines for data engineering and automation tasks.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Shell Essentials</span>"
+    ]
+  },
+  {
+    "objectID": "03_shell_essentials.html#filtering-transforming-and-locating-files",
+    "href": "03_shell_essentials.html#filtering-transforming-and-locating-files",
+    "title": "4  Shell Essentials",
+    "section": "",
+    "text": "mkdir -p ../data/raw ../data/processed\n\nprintf \"ticker,date,adj_close\\nAAPL,2023-01-02,125.0\\nAAPL,2023-01-03,126.5\\n\" &gt; ../data/raw/prices.csv\n\nwc -l ../data/raw/prices.csv\nhead -n 3 ../data/raw/prices.csv\n\ngrep -E '^AAPL,' ../data/raw/prices.csv\n\nawk -F, 'BEGIN{OFS=\",\"} NR==1{print $0,\"volume\";next} {print $0,100000+NR*10}' \\\n  ../data/raw/prices.csv &gt; ../data/processed/prices_with_vol.csv\n\nfind ../data -type f -name \"*.csv\" -print0 | xargs -0 ls -lh",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Shell Essentials</span>"
+    ]
+  },
+  {
+    "objectID": "03_shell_essentials.html#explanation",
+    "href": "03_shell_essentials.html#explanation",
+    "title": "4  Shell Essentials",
+    "section": "4.2 Explanation",
+    "text": "4.2 Explanation\nThis example highlights key Unix command-line tools used to manipulate and search data:\ngrep -E extracts only the lines that match a regular expression, enabling fast row-level filtering.\nawk performs a structured transformation by generating and appending a volume field to each record.\nfind … -print0 | xargs -0 performs robust file discovery while safely handling unusual filenames.\nCombined, these utilities illustrate how the shell can efficiently filter, reshape, and locate data components within a reproducible pipeline.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Shell Essentials</span>"
+    ]
+  },
+  {
+    "objectID": "01_git.html",
+    "href": "01_git.html",
+    "title": "2  Git & GitHub",
+    "section": "",
+    "text": "2.1 Initialize Repository (Starting Fresh)\nThis chapter walks through the core Git workflow used throughout the course. You will initialize a repository, set your Git identity, create and switch to feature branches, make commits, push changes to GitHub, and open a pull request. These steps reflect the best practices introduced in Sessions 1–2.\nThis shell block initializes a new Git repository and prepares it for use with GitHub. git init creates the repository, and git branch -M main ensures the default branch is named main. The git remote add origin … command links the local repo to a GitHub repository so changes can be pushed online.\nThe identity settings (git config user.name and git config user.email) configure a privacy-safe username and email for your commits. Finally, git add . stages all current files, and git commit -m “chore: scaffold Quarto book” creates the first commit containing the project scaffold.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Git & GitHub</span>"
+    ]
+  },
+  {
+    "objectID": "01_git.html#initialize-repository-starting-fresh",
+    "href": "01_git.html#initialize-repository-starting-fresh",
+    "title": "2  Git & GitHub",
+    "section": "",
+    "text": "# Initialize repo (if starting fresh on local computer)\ngit init\ngit branch -M main\ngit remote add origin https://github.com/&lt;you&gt;/tools-in-action-yourlastname.git\n\n# For privacy (on local computer)\ngit config user.name \"your_chosen_nick_name\" \ngit config user.email \"12345678+your_github_name@users.noreply.github.com\"\n\ngit add .\ngit commit -m \"chore: scaffold Quarto book\"",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Git & GitHub</span>"
+    ]
+  },
+  {
+    "objectID": "01_git.html#create-a-feature-branch-make-a-change-commit-push-open-pr",
+    "href": "01_git.html#create-a-feature-branch-make-a-change-commit-push-open-pr",
+    "title": "2  Git & GitHub",
+    "section": "2.2 Create a Feature Branch, Make a Change, Commit, Push, Open PR",
+    "text": "2.2 Create a Feature Branch, Make a Change, Commit, Push, Open PR\ngit checkout -b feat/sql-chapter\n\n# Stage and commit a file (you may also simply run: git add .)\ngit add book/05_sql_sqlite.qmd\ngit commit -m \"docs(sql): first join examples\"\n\n# Push the branch to GitHub\ngit push -u origin feat/sql-chapter\nThis set of commands demonstrates how to create and publish a feature branch in Git. git checkout -b feat/sql-chapter creates a new branch and switches to it. After making edits, git add stages the updated file, and git commit records the change with a descriptive message.\nFinally, git push -u origin feat/sql-chapter uploads the new branch to GitHub and sets it as the upstream branch, enabling future pushes with a simple git push. This workflow is the standard pattern for developing features and preparing pull requests.\n```",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Git & GitHub</span>"
+    ]
+  },
+  {
+    "objectID": "06_pandas_joins_parquet.html",
+    "href": "06_pandas_joins_parquet.html",
+    "title": "7  Pandas Joins",
+    "section": "",
+    "text": "7.1 7.1 Creating Two Tables in Pandas\nThis chapter demonstrates how to merge two DataFrames in pandas without requiring PyArrow or Parquet.\nThis avoids dependency issues and keeps the example lightweight and reproducible.\nWe construct two small DataFrames:",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Pandas Joins</span>"
+    ]
+  },
+  {
+    "objectID": "05_sql_sqlite.html",
+    "href": "05_sql_sqlite.html",
+    "title": "6  SQL with SQLite",
+    "section": "",
+    "text": "6.1 6.1 Creating a SQLite Database (scripts/make_sqlite.py)\nThis chapter demonstrates how to create a small SQLite database and run SQL joins using Python.\nSQLite provides a lightweight, file-based engine that is perfect for small, reproducible workflows.\nInstead of loading prices_with_vol.csv (which may not exist on a fresh clone), we generate a tiny synthetic dataset so the example always runs successfully.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>SQL with SQLite</span>"
+    ]
+  },
+  {
+    "objectID": "05_sql_sqlite.html#explanation",
+    "href": "05_sql_sqlite.html#explanation",
+    "title": "6  SQL with SQLite",
+    "section": "6.3 Explanation",
+    "text": "6.3 Explanation\n\nto_sql() writes pandas DataFrames directly into SQLite tables\n\nThe SQL join merges prices with meta on the key ticker\n\nThe example always works because it uses synthetic data instead of relying on missing CSV files",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>SQL with SQLite</span>"
+    ]
+  },
+  {
+    "objectID": "07_html_scraping.html",
+    "href": "07_html_scraping.html",
+    "title": "8  HTML Scraping & Parsing",
+    "section": "",
+    "text": "8.1 Example: Download, Cache, and Parse a Web Page\nThis chapter demonstrates how to safely download, cache, and parse HTML content using requests and BeautifulSoup.\nFollowing the course guidelines, we practice ethical scraping by checking robots.txt, adding a user agent, throttling requests, and caching raw HTML to avoid repeated downloads.\nimport requests, time, pathlib\nfrom bs4 import BeautifulSoup\n\n# URL to scrape (kept simple for demonstration)\nURL = \"https://example.com\"\n\n# Location to store cached HTML\nraw_path = pathlib.Path(\"data/raw/page.html\")\nraw_path.parent.mkdir(parents=True, exist_ok=True)\n\n# Cache-first scraping strategy\nif raw_path.exists():\n    html = raw_path.read_text(encoding=\"utf-8\")\nelse:\n    # (Ethics) Identify your scraper and avoid overloading servers\n    headers = {\"User-Agent\": \"STAT4160-student/1.0\"}\n    \n    # (Ethics) In real scraping: check robots.txt, rate-limit, record request time\n    response = requests.get(URL, headers=headers, timeout=10)\n    response.raise_for_status()\n\n    html = response.text\n    raw_path.write_text(html, encoding=\"utf-8\")\n\n# Parse HTML with BeautifulSoup\nsoup = BeautifulSoup(html, \"lxml\")\n\n# Extract title\ntitle = soup.find(\"title\").get_text(strip=True)\n\n# Extract first 5 hyperlinks\nlinks = [\n    (a.get_text(strip=True), a.get(\"href\"))\n    for a in soup.select(\"a[href]\")\n][:5]\n\ntitle, links",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HTML Scraping & Parsing</span>"
+    ]
+  },
+  {
+    "objectID": "07_html_scraping.html#explanation",
+    "href": "07_html_scraping.html#explanation",
+    "title": "8  HTML Scraping & Parsing",
+    "section": "8.2 Explanation",
+    "text": "8.2 Explanation\nThis example highlights several best practices in ethical web scraping:\n\nCaching HTML reduces server load and speeds up local development.\n\nUser-Agent headers identify your scraper responsibly.\n\nRequests timeout prevents hanging network calls.\n\nBeautifulSoup (lxml parser) extracts relevant information quickly.\n\nCSS selectors (a[href]) allow easy link parsing.\n\nThe extracted title and link preview demonstrate how basic scraping workflows support further text parsing, data extraction, or downstream analysis.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>HTML Scraping & Parsing</span>"
+    ]
+  },
+  {
+    "objectID": "08_pytest.html",
+    "href": "08_pytest.html",
+    "title": "9  pytest & Data Validation",
+    "section": "",
+    "text": "9.1 Creating Data Validation Tests\nThis chapter demonstrates how to write lightweight, high-value tests using pytest.\nThese tests validate the integrity of processed data and ensure that key assumptions—such as the absence of missing values or accidental lookahead bias—are satisfied.\nAutomated tests help maintain reproducibility and catch errors early in the workflow.\nBelow is an example test module that verifies two important conditions:\nSave the following code to:\nimport pandas as pd\nimport numpy as np\n\ndef test_prices_has_volume_and_no_nans():\n    df = pd.read_csv(\"data/processed/prices_with_vol.csv\")\n    \n    # Column must exist\n    assert \"volume\" in df.columns\n    \n    # No missing closing prices\n    assert df[\"adj_close\"].isna().sum() == 0\n\n\ndef test_no_lookahead_in_join():\n    df = pd.read_parquet(\"data/processed/prices.parquet\")\n    \n    # Sort and compute differences in dates per ticker\n    g = (\n        df.sort_values([\"ticker\", \"date\"])\n          .groupby(\"ticker\")[\"date\"]\n          .diff()\n          .dt.days\n    )\n    \n    # All differences must be &gt;= 0 (no time going backwards)\n    assert (g.fillna(1) &gt;= 0).all()",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>pytest & Data Validation</span>"
+    ]
+  },
+  {
+    "objectID": "08_pytest.html#creating-data-validation-tests",
+    "href": "08_pytest.html#creating-data-validation-tests",
+    "title": "9  pytest & Data Validation",
+    "section": "",
+    "text": "The processed CSV contains a volume column and has no missing values in adj_close.\n\nThe joined parquet dataset does not contain lookahead errors—dates should be non-decreasing within each ticker.\n\n\ntests/test_data_health.py",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>pytest & Data Validation</span>"
+    ]
+  },
+  {
+    "objectID": "08_pytest.html#running-the-tests",
+    "href": "08_pytest.html#running-the-tests",
+    "title": "9  pytest & Data Validation",
+    "section": "9.2 Running the Tests",
+    "text": "9.2 Running the Tests\nFrom the project root directory, run:\npytest -q\nA successful output looks like:\n2 passed in 0.12s",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>pytest & Data Validation</span>"
+    ]
+  },
+  {
+    "objectID": "08_pytest.html#explanation",
+    "href": "08_pytest.html#explanation",
+    "title": "9  pytest & Data Validation",
+    "section": "9.3 Explanation",
+    "text": "9.3 Explanation\nThese tests illustrate good practices for data validation:\n\nSchema checks (ensuring expected columns exist).\n\nNA checks to prevent downstream model failures.\n\nNo-lookahead rules, ensuring that dates move forward within each ticker group.\n\nSimple logic + high value → fast, reliable safeguards for your pipeline.\n\npytest allows you to keep tests small, readable, and easy to extend as your project grows.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>pytest & Data Validation</span>"
+    ]
+  },
+  {
+    "objectID": "09_pytorch_miniloop.html",
+    "href": "09_pytorch_miniloop.html",
+    "title": "10  PyTorch Mini Training Loop",
+    "section": "",
+    "text": "10.1 Synthetic Data + GRU Model\nThis chapter demonstrates a minimal PyTorch workflow: creating a synthetic dataset, wrapping it in a DataLoader, defining a small GRU-based model, and running a short training loop.\nThis example captures the core ideas introduced in Session 19 — tensors, datasets, batching, models, optimizers, and loss computation.\nimport torch\nimport torch.nn as nn\nimport numpy as np\n\n# Reproducibility\nrng = np.random.default_rng(0)\n\n# Tiny synthetic dataset dimensions\nT, F, N = 16, 3, 512    # time steps, features, samples\n\n# Generate random sequences (N, T, F)\nX = rng.normal(0, 0.5, size=(N, T, F)).astype(\"float32\")\n\n# Simple linear rule for next-step \"return\"\nw = rng.normal(0, 0.2, size=(F,)).astype(\"float32\")\ny = (X[:, -1, :] @ w + rng.normal(0, 0.1, size=(N,))).astype(\"float32\")\n\n# Wrap into PyTorch Dataset + DataLoader\nds = torch.utils.data.TensorDataset(\n    torch.from_numpy(X),\n    torch.from_numpy(y)\n)\n\ndl = torch.utils.data.DataLoader(ds, batch_size=64, shuffle=True)\n\n\n# GRU-based regressor\nclass SmallGRU(nn.Module):\n    def __init__(self, F, H=32):\n        super().__init__()\n        self.gru = nn.GRU(F, H, batch_first=True)\n        self.head = nn.Linear(H, 1)\n\n    def forward(self, x):\n        _, h = self.gru(x)\n        return self.head(h[-1]).squeeze(-1)\n\n\n# Device setup\ndevice = torch.device(\"cuda\" if torch.cuda.is_available() else \"cpu\")\n\nnet = SmallGRU(F).to(device)\nopt = torch.optim.AdamW(net.parameters(), lr=3e-3)\nloss_fn = nn.L1Loss()\n\n# Training loop\nloss_history = []\n\nfor ep in range(1, 11):\n    net.train()\n    tot = 0\n\n    for xb, yb in dl:\n        xb, yb = xb.to(device), yb.to(device)\n        opt.zero_grad(set_to_none=True)\n\n        yhat = net(xb)\n        loss = loss_fn(yhat, yb)\n\n        loss.backward()\n        nn.utils.clip_grad_norm_(net.parameters(), 1.0)\n        opt.step()\n\n        tot += loss.item() * xb.size(0)\n\n    epoch_mae = tot / len(ds)\n    loss_history.append(epoch_mae)\n    print(f\"epoch {ep:02d} | train_mae={epoch_mae:.4f}\")\n\nloss_history",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>PyTorch Mini Training Loop</span>"
+    ]
+  },
+  {
+    "objectID": "09_pytorch_miniloop.html#explanation",
+    "href": "09_pytorch_miniloop.html#explanation",
+    "title": "10  PyTorch Mini Training Loop",
+    "section": "10.2 Explanation",
+    "text": "10.2 Explanation\nThis example captures several key concepts from the PyTorch training workflow:\n\nSynthetic dataset creation shows how PyTorch works even without real data.\n\nTensorDataset & DataLoader handle batching, shuffling, and iteration.\n\nGRU model processes sequence data and returns an encoded representation.\n\nOptimizer (AdamW) updates weights based on gradients.\n\nL1Loss measures prediction error.\n\nTraining loop performs forward pass → loss → backward pass → gradient step.\n\nThis minimal model is not meant for high performance—it simply illustrates how modern deep learning frameworks structure data pipelines and training logic.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>PyTorch Mini Training Loop</span>"
+    ]
+  },
+  {
+    "objectID": "10_quarto_book.html",
+    "href": "10_quarto_book.html",
+    "title": "11  Quarto Book Authoring Tips",
+    "section": "",
+    "text": "11.1 Structuring a Quarto Book\nQuarto allows you to combine code, narrative, figures, and results into a polished, reproducible technical document.\nThroughout this Tools-in-Action project, Quarto served as the publishing engine that ties together each tool you learned:\nGit, Linux, Shell scripts, Makefiles, SQL, pandas, HTML scraping, pytest, and PyTorch.\nThis chapter summarizes useful practices for authoring clean, organized, and reliable Quarto books.\nA Quarto book is controlled by the _quarto.yml file, which defines:\nExample structure:\nThe index.qmd file is the homepage, while each chapter appears in the left-hand navigation sidebar.\nNumbering chapters (01, 02, 03…) ensures they appear in the intended order.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Quarto Book Authoring Tips</span>"
+    ]
+  },
+  {
+    "objectID": "10_quarto_book.html#structuring-a-quarto-book",
+    "href": "10_quarto_book.html#structuring-a-quarto-book",
+    "title": "11  Quarto Book Authoring Tips",
+    "section": "",
+    "text": "The book title and author\n\nThe order of chapters\n\nThemes and formatting options\n\nExecution settings (freeze, echo, warnings, etc.)\n\n\nbook/\n  _quarto.yml\n  index.qmd\n  01_git.qmd\n  02_linux_basics.qmd\n  03_shell_essentials.qmd\n  04_makefile.qmd\n  05_sql_sqlite.qmd\n  ...\n  10_quarto_book.qmd",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Quarto Book Authoring Tips</span>"
+    ]
+  },
+  {
+    "objectID": "10_quarto_book.html#executable-code-blocks",
+    "href": "10_quarto_book.html#executable-code-blocks",
+    "title": "11  Quarto Book Authoring Tips",
+    "section": "11.2 11.2 Executable Code Blocks",
+    "text": "11.2 11.2 Executable Code Blocks\nOne of Quarto’s most powerful features is its ability to run code inside the document and automatically display both the code and its output.\nThis makes your book fully reproducible—anyone who renders it will get the exact same results.\n\n11.2.1 Basic Example\nHere is a simple Python code block:\nx = 5 * 5\nx\nWhen Quarto renders the book, it will show:\n\nThe code you wrote\nThe output produced by the code\n\nIn this case, the rendered output would be:\n25\n\n\n11.2.2 Why This Matters\nExecutable code blocks allow you to:\n\nDemonstrate concepts with live examples\n\nShow real outputs instead of screenshots\n\nKeep your analysis reproducible\n\nEnsure consistency across chapters\n\nWhenever the data or code changes, Quarto automatically updates the results—no manual editing required.\n\n\n\n11.2.3 Showing or Hiding Code\nYou can control what appears in the final book using chunk options:\n#| echo: false\nx = 10 * 3\nx\nThis will display only the output, not the code itself.\nUse this when you want the reader to focus on the result, not the computation.\n\nThis section lays the foundation for writing clean, readable, and reproducible technical documents using Quarto.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Quarto Book Authoring Tips</span>"
+    ]
+  },
+  {
+    "objectID": "02_linux_basics.html",
+    "href": "02_linux_basics.html",
+    "title": "3  Linux Basics",
+    "section": "",
+    "text": "3.1 Creating and Inspecting Files\nThis chapter presents fundamental Linux operations such as directory creation, file generation, and initial data inspection. Mastering these commands provides a solid foundation for the more advanced shell techniques introduced in later chapters.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Linux Basics</span>"
+    ]
+  },
+  {
+    "objectID": "02_linux_basics.html#creating-and-inspecting-files",
+    "href": "02_linux_basics.html#creating-and-inspecting-files",
+    "title": "3  Linux Basics",
+    "section": "",
+    "text": "set -euo pipefail\n\n# Create folders\nmkdir -p data/raw data/processed\n\n# Create a simple CSV file\nprintf \"ticker,date,adj_close\\nAAPL,2023-01-02,125.0\\nAAPL,2023-01-03,126.5\\n\" &gt; data/raw/prices.csv\n\n# Count rows in the file\nwc -l data/raw/prices.csv\n\n# Preview the first few lines\nhead -n 3 data/raw/prices.csv",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Linux Basics</span>"
+    ]
+  },
+  {
+    "objectID": "02_linux_basics.html#explanation",
+    "href": "02_linux_basics.html#explanation",
+    "title": "3  Linux Basics",
+    "section": "3.2 Explanation",
+    "text": "3.2 Explanation\nThis example demonstrates essential Linux basics used in data workflows:\nmkdir -p constructs directories while avoiding errors if they already exist.\nprintf writes a simple CSV dataset to the data/raw/ folder.\nwc -l verifies the number of records, which helps catch missing or duplicated data.\nhead -n 3 reveals the top rows, confirming formatting and column names.\nTogether, these commands show how Linux supports quick and transparent file creation and validation in a reproducible workflow.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Linux Basics</span>"
+    ]
+  },
+  {
+    "objectID": "04_makefile.html",
+    "href": "04_makefile.html",
+    "title": "5  Makefile Essentials",
+    "section": "",
+    "text": "5.1 A Simple QA (Quality Assurance) Target\nThis chapter introduces Make, a lightweight automation tool used to define and run repeatable tasks.\nMakefiles help streamline workflows by turning multi-step processes into simple, declarative commands such as make data or make book. This approach improves reproducibility, reduces manual errors, and keeps your project organized.\nThis example Makefile target performs a quick data check by reporting the number of rows in a processed CSV and previewing its contents.\nRun it from the terminal:",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Makefile Essentials</span>"
+    ]
+  },
+  {
+    "objectID": "04_makefile.html#a-simple-qa-quality-assurance-target",
+    "href": "04_makefile.html#a-simple-qa-quality-assurance-target",
+    "title": "5  Makefile Essentials",
+    "section": "",
+    "text": ".PHONY: qa\nqa:\n    @echo \"Rows:\" && wc -l data/processed/prices_with_vol.csv\n    @echo \"Sample:\" && head -n 5 data/processed/prices_with_vol.csv\n\nmake qa",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Makefile Essentials</span>"
+    ]
+  },
+  {
+    "objectID": "04_makefile.html#explanation",
+    "href": "04_makefile.html#explanation",
+    "title": "5  Makefile Essentials",
+    "section": "5.2 Explanation",
+    "text": "5.2 Explanation\nThis QA target demonstrates key Makefile concepts:\n\n.PHONY declares qa as a command, not a file.\n\nwc -l counts rows in the processed CSV (quick validation).\n\nhead -n 5 previews file structure and dataset formatting.\n\nThe leading @ suppresses the command echo for cleaner output.\n\nMake allows you to bundle commonly repeated actions into simple targets to improve efficiency and consistency.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Makefile Essentials</span>"
+    ]
+  },
+  {
+    "objectID": "04_makefile.html#a-full-project-makefile",
+    "href": "04_makefile.html#a-full-project-makefile",
+    "title": "5  Makefile Essentials",
+    "section": "5.3 A Full Project Makefile",
+    "text": "5.3 A Full Project Makefile\nBelow is an example Makefile that reflects a typical data-science workflow used in this course:\n.PHONY: env data db features book test clean\n\nenv:\n    pip install -r requirements.txt\n\ndata:\n    python scripts/make_synth_data.py\n\ndb:\n    python scripts/make_sqlite.py\n\nfeatures:\n    python scripts/build_features.py\n\nbook:\n    quarto render book\n\ntest:\n    pytest -q\n\nclean:\n    rm -rf db/*.db data/processed/* book/_site book/_freeze",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Makefile Essentials</span>"
+    ]
+  },
+  {
+    "objectID": "04_makefile.html#what-each-target-does",
+    "href": "04_makefile.html#what-each-target-does",
+    "title": "5  Makefile Essentials",
+    "section": "5.4 What Each Target Does",
+    "text": "5.4 What Each Target Does\n\n5.4.1 env\nInstalls all required Python dependencies based on requirements.txt.\nEnsures anyone cloning your repo can rebuild your environment in one command.\n\n\n5.4.2 data\nGenerates synthetic raw data used throughout the book.\nRunning this target guarantees consistent input files.\n\n\n5.4.3 db\nBuilds the SQLite database from processed CSVs.\nAllows SQL queries in your pipeline to operate on a reproducible dataset.\n\n\n5.4.4 features\nConstructs engineered features such as log r",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Makefile Essentials</span>"
+    ]
+  },
+  {
+    "objectID": "05_sql_sqlite.html#creating-a-sqlite-database-scriptsmake_sqlite.py",
+    "href": "05_sql_sqlite.html#creating-a-sqlite-database-scriptsmake_sqlite.py",
+    "title": "6  SQL with SQLite",
+    "section": "",
+    "text": "import sqlite3, pandas as pd, pathlib\n\n# Ensure db folder exists\npathlib.Path(\"db\").mkdir(exist_ok=True)\n\n# Create or overwrite SQLite database\ncon = sqlite3.connect(\"db/prices.db\")\n\n# ---- Synthetic price table ----\nprices_df = pd.DataFrame({\n    \"ticker\": [\"AAPL\", \"AAPL\", \"MSFT\", \"MSFT\"],\n    \"date\": [\"2023-01-01\", \"2023-01-02\", \"2023-01-01\", \"2023-01-02\"],\n    \"adj_close\": [125.0, 126.5, 240.0, 242.3],\n    \"volume\": [100000, 120000, 150000, 160000]\n})\n\n# Save synthetic data into SQLite table\nprices_df.to_sql(\"prices\", con, if_exists=\"replace\", index=False)\n\n# ---- Metadata table ----\nmeta = pd.DataFrame({\n    \"ticker\": [\"AAPL\", \"MSFT\"],\n    \"sector\": [\"InfoTech\", \"InfoTech\"]\n})\n\nmeta.to_sql(\"meta\", con, if_exists=\"replace\", index=False)\n\nprices_df.head()",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>SQL with SQLite</span>"
+    ]
+  },
+  {
+    "objectID": "05_sql_sqlite.html#running-an-sql-join",
+    "href": "05_sql_sqlite.html#running-an-sql-join",
+    "title": "6  SQL with SQLite",
+    "section": "6.2 6.2 Running an SQL Join",
+    "text": "6.2 6.2 Running an SQL Join\nq = \"\"\"\nSELECT p.ticker, p.date, p.adj_close, p.volume, m.sector\nFROM prices p\nJOIN meta m USING(ticker)\nORDER BY date\nLIMIT 5;\n\"\"\"\n\npd.read_sql(q, con)",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>SQL with SQLite</span>"
+    ]
+  },
+  {
+    "objectID": "06_pandas_joins_parquet.html#creating-two-tables-in-pandas",
+    "href": "06_pandas_joins_parquet.html#creating-two-tables-in-pandas",
+    "title": "7  Pandas Joins",
+    "section": "",
+    "text": "prices: daily stock prices\n\nmeta: simple metadata for each ticker\n\nimport pandas as pd\n\n# Price table\nprices = pd.DataFrame({\n    \"ticker\": [\"AAPL\", \"AAPL\", \"MSFT\", \"MSFT\"],\n    \"date\": [\"2023-01-01\", \"2023-01-02\", \"2023-01-01\", \"2023-01-02\"],\n    \"adj_close\": [125.0, 126.5, 240.0, 242.3]\n})\n\n# Metadata table\nmeta = pd.DataFrame({\n    \"ticker\": [\"AAPL\", \"MSFT\"],\n    \"sector\": [\"InfoTech\", \"InfoTech\"]\n})\n\nprices, meta",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Pandas Joins</span>"
+    ]
+  },
+  {
+    "objectID": "06_pandas_joins_parquet.html#merging-the-tables",
+    "href": "06_pandas_joins_parquet.html#merging-the-tables",
+    "title": "7  Pandas Joins",
+    "section": "7.2 7.2 Merging the Tables",
+    "text": "7.2 7.2 Merging the Tables\nWe perform a left join so every row in prices receives the matching metadata.\ndf = prices.merge(meta, on=\"ticker\", how=\"left\")\ndf",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Pandas Joins</span>"
+    ]
+  },
+  {
+    "objectID": "06_pandas_joins_parquet.html#explanation",
+    "href": "06_pandas_joins_parquet.html#explanation",
+    "title": "7  Pandas Joins",
+    "section": "7.3 Explanation",
+    "text": "7.3 Explanation\n\nmerge() works like SQL joins but inside pandas\n\non=\"ticker\" tells pandas which column to match\n\nhow=\"left\" keeps all price rows, adding sector info where available\n\nThis pattern mirrors the SQL join you built in the previous chapter but stays purely within pandas.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Pandas Joins</span>"
+    ]
+  }
+]

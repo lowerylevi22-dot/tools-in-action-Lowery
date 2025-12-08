@@ -1,0 +1,12 @@
+{
+  "hash": "f36dd44507f88c5e9b0643dbac36cefc",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "# pytest & Data Validation\n\nThis chapter demonstrates how to write lightweight, high-value tests using `pytest`.  \nThese tests validate the integrity of processed data and ensure that key assumptions—such as the absence of missing values or accidental lookahead bias—are satisfied.  \nAutomated tests help maintain reproducibility and catch errors early in the workflow.\n\n---\n\n## Creating Data Validation Tests\n\nBelow is an example test module that verifies two important conditions:\n\n1. The processed CSV contains a `volume` column and has no missing values in `adj_close`.  \n2. The joined parquet dataset does not contain lookahead errors—dates should be non-decreasing within each ticker.\n\nSave the following code to:\n\n```\ntests/test_data_health.py\n```\n\n::: {#385d9b1f .cell execution_count=1}\n``` {.python .cell-code}\nimport pandas as pd\nimport numpy as np\n\ndef test_prices_has_volume_and_no_nans():\n    df = pd.read_csv(\"data/processed/prices_with_vol.csv\")\n    \n    # Column must exist\n    assert \"volume\" in df.columns\n    \n    # No missing closing prices\n    assert df[\"adj_close\"].isna().sum() == 0\n\n\ndef test_no_lookahead_in_join():\n    df = pd.read_parquet(\"data/processed/prices.parquet\")\n    \n    # Sort and compute differences in dates per ticker\n    g = (\n        df.sort_values([\"ticker\", \"date\"])\n          .groupby(\"ticker\")[\"date\"]\n          .diff()\n          .dt.days\n    )\n    \n    # All differences must be >= 0 (no time going backwards)\n    assert (g.fillna(1) >= 0).all()\n```\n:::\n\n\n---\n\n## Running the Tests\n\nFrom the project root directory, run:\n\n```bash\npytest -q\n```\n\nA successful output looks like:\n\n```\n2 passed in 0.12s\n```\n\n---\n\n## Explanation\n\nThese tests illustrate good practices for data validation:\n\n- **Schema checks** (ensuring expected columns exist).  \n- **NA checks** to prevent downstream model failures.  \n- **No-lookahead rules**, ensuring that dates move forward within each ticker group.  \n- **Simple logic + high value** → fast, reliable safeguards for your pipeline.\n\npytest allows you to keep tests small, readable, and easy to extend as your project grows.\n\n",
+    "supporting": [
+      "08_pytest_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

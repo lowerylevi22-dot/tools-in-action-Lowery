@@ -1,25 +1,33 @@
 project:
   type: book
-
+  output-dir: ../docs
 book:
-  title: "books"
-  author: "Norah Jones"
-  date: "12/1/2025"
-  chapters:
+  title: "Tools-in-Action"
+  author: "Levi Lowery"
+  chapters: 
     - index.qmd
-    - intro.qmd
-    - summary.qmd
-    - references.qmd
+    - 01_git.qmd
+    - 02_linux_basics.qmd
+    - 03_shell_essentials.qmd
+    - 04_makefile.qmd
+    - 05_sql_sqlite.qmd
+    - 06_pandas_joins_parquet.qmd
+    - 07_html_scraping.qmd
+    - 08_pytest.qmd
+    - 09_pytorch_miniloop.qmd
+    - 10_quarto_book.qmd
+format:
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: scrreprt
+execute:
+  eval: false
+  echo: true
+  freeze: auto     # cache results so GH Pages builds fast
 
 bibliography: references.bib
 
-format:
-  html:
-    theme:
-      - cosmo
-      - brand
-  pdf:
-    documentclass: scrreprt
 
 
 

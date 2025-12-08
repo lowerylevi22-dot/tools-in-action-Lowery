@@ -1,0 +1,12 @@
+{
+  "hash": "fadf103b309a3bd85255d2d2c8420a2c",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "# Linux Basics\n\nThis chapter presents fundamental Linux operations such as directory creation, file generation, and initial data inspection. Mastering these commands provides a solid foundation for the more advanced shell techniques introduced in later chapters.\n\n## Creating and Inspecting Files\n\n```{bash}\nset -euo pipefail\n\n# Create folders\nmkdir -p data/raw data/processed\n\n# Create a simple CSV file\nprintf \"ticker,date,adj_close\\nAAPL,2023-01-02,125.0\\nAAPL,2023-01-03,126.5\\n\" > data/raw/prices.csv\n\n# Count rows in the file\nwc -l data/raw/prices.csv\n\n# Preview the first few lines\nhead -n 3 data/raw/prices.csv\n```\n\n## Explanation\n\nThis example demonstrates essential Linux basics used in data workflows:\n\nmkdir -p constructs directories while avoiding errors if they already exist.\n\nprintf writes a simple CSV dataset to the data/raw/ folder.\n\nwc -l verifies the number of records, which helps catch missing or duplicated data.\n\nhead -n 3 reveals the top rows, confirming formatting and column names.\n\nTogether, these commands show how Linux supports quick and transparent file creation and validation in a reproducible workflow.\n\n",
+    "supporting": [
+      "02_linux_basics_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

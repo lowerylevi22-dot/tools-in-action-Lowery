@@ -1,0 +1,12 @@
+{
+  "hash": "e080ce62081ab33c304bec7f6dbc8a27",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "# Shell Essentials\n\nThis chapter highlights powerful shell commands used to filter datasets, perform inline data transformations, and discover files safely across a directory structure. These tools are fundamental in building efficient, scriptable pipelines for data engineering and automation tasks.\n\n## Filtering, Transforming, and Locating Files\n\n```{bash}\nmkdir -p ../data/raw ../data/processed\n\nprintf \"ticker,date,adj_close\\nAAPL,2023-01-02,125.0\\nAAPL,2023-01-03,126.5\\n\" > ../data/raw/prices.csv\n\nwc -l ../data/raw/prices.csv\nhead -n 3 ../data/raw/prices.csv\n\ngrep -E '^AAPL,' ../data/raw/prices.csv\n\nawk -F, 'BEGIN{OFS=\",\"} NR==1{print $0,\"volume\";next} {print $0,100000+NR*10}' \\\n  ../data/raw/prices.csv > ../data/processed/prices_with_vol.csv\n\nfind ../data -type f -name \"*.csv\" -print0 | xargs -0 ls -lh\n\n```\n\n## Explanation\n\nThis example highlights key Unix command-line tools used to manipulate and search data:\n\ngrep -E extracts only the lines that match a regular expression, enabling fast row-level filtering.\n\nawk performs a structured transformation by generating and appending a volume field to each record.\n\nfind … -print0 | xargs -0 performs robust file discovery while safely handling unusual filenames.\n\nCombined, these utilities illustrate how the shell can efficiently filter, reshape, and locate data components within a reproducible pipeline.\n\n",
+    "supporting": [
+      "03_shell_essentials_files\\figure-html"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

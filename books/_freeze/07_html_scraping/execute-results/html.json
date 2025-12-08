@@ -1,0 +1,12 @@
+{
+  "hash": "72e3f73dd315d7488563da5cf2cd5e04",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "# HTML Scraping & Parsing\n\nThis chapter demonstrates how to safely download, cache, and parse HTML content using `requests` and `BeautifulSoup`.  \nFollowing the course guidelines, we practice ethical scraping by checking robots.txt, adding a user agent, throttling requests, and caching raw HTML to avoid repeated downloads.\n\n## Example: Download, Cache, and Parse a Web Page\n\n::: {#061193b3 .cell execution_count=1}\n``` {.python .cell-code}\nimport requests, time, pathlib\nfrom bs4 import BeautifulSoup\n\n# URL to scrape (kept simple for demonstration)\nURL = \"https://example.com\"\n\n# Location to store cached HTML\nraw_path = pathlib.Path(\"data/raw/page.html\")\nraw_path.parent.mkdir(parents=True, exist_ok=True)\n\n# Cache-first scraping strategy\nif raw_path.exists():\n    html = raw_path.read_text(encoding=\"utf-8\")\nelse:\n    # (Ethics) Identify your scraper and avoid overloading servers\n    headers = {\"User-Agent\": \"STAT4160-student/1.0\"}\n    \n    # (Ethics) In real scraping: check robots.txt, rate-limit, record request time\n    response = requests.get(URL, headers=headers, timeout=10)\n    response.raise_for_status()\n\n    html = response.text\n    raw_path.write_text(html, encoding=\"utf-8\")\n\n# Parse HTML with BeautifulSoup\nsoup = BeautifulSoup(html, \"lxml\")\n\n# Extract title\ntitle = soup.find(\"title\").get_text(strip=True)\n\n# Extract first 5 hyperlinks\nlinks = [\n    (a.get_text(strip=True), a.get(\"href\"))\n    for a in soup.select(\"a[href]\")\n][:5]\n\ntitle, links\n```\n:::\n\n\n---\n\n## Explanation\n\nThis example highlights several best practices in ethical web scraping:\n\n- **Caching HTML** reduces server load and speeds up local development.  \n- **User-Agent headers** identify your scraper responsibly.  \n- **Requests timeout** prevents hanging network calls.  \n- **BeautifulSoup (`lxml` parser)** extracts relevant information quickly.  \n- **CSS selectors (`a[href]`)** allow easy link parsing.\n\nThe extracted title and link preview demonstrate how basic scraping workflows support further text parsing, data extraction, or downstream analysis.\n\n",
+    "supporting": [
+      "07_html_scraping_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}
