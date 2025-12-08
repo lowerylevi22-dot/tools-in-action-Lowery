@@ -1,0 +1,12 @@
+{
+  "hash": "4dfa838d3ca0ed01cd2886e3764e7dbc",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "# Git & GitHub\n\nThis chapter walks through the core Git workflow used throughout the course.\nYou will initialize a repository, set your Git identity, create and switch to feature branches, make commits, push changes to GitHub, and open a pull request. These steps reflect the best practices introduced in Sessions 1–2.\n\n## Initialize Repository (Starting Fresh)\n\n```{bash}\n# Initialize repo (if starting fresh on local computer)\ngit init\ngit branch -M main\ngit remote add origin https://github.com/<you>/tools-in-action-yourlastname.git\n\n# For privacy (on local computer)\ngit config user.name \"your_chosen_nick_name\" \ngit config user.email \"12345678+your_github_name@users.noreply.github.com\"\n\ngit add .\ngit commit -m \"chore: scaffold Quarto book\"\n```\n\nThis shell block initializes a new Git repository and prepares it for use with GitHub.\ngit init creates the repository, and git branch -M main ensures the default branch is named main.\nThe git remote add origin ... command links the local repo to a GitHub repository so changes can be pushed online.\n\nThe identity settings (git config user.name and git config user.email) configure a privacy-safe username and email for your commits.\nFinally, git add . stages all current files, and git commit -m \"chore: scaffold Quarto book\" creates the first commit containing the project scaffold.\n\n## Create a Feature Branch, Make a Change, Commit, Push, Open PR\n\n```{bash}\ngit checkout -b feat/sql-chapter\n\n# Stage and commit a file (you may also simply run: git add .)\ngit add book/05_sql_sqlite.qmd\ngit commit -m \"docs(sql): first join examples\"\n\n# Push the branch to GitHub\ngit push -u origin feat/sql-chapter\n```\n\nThis set of commands demonstrates how to create and publish a feature branch in Git.\ngit checkout -b feat/sql-chapter creates a new branch and switches to it.\nAfter making edits, git add stages the updated file, and git commit records the change with a descriptive message.\n\nFinally, git push -u origin feat/sql-chapter uploads the new branch to GitHub and sets it as the upstream branch, enabling future pushes with a simple git push.\nThis workflow is the standard pattern for developing features and preparing pull requests.\n\n```\n\n",
+    "supporting": [
+      "01_git_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}
