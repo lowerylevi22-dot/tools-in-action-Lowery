@@ -1,0 +1,6 @@
+# _freeze/
+# *.db
+# data/processed/
+# /.quarto/
+/.quarto/
+**/*.quarto_ipynb
